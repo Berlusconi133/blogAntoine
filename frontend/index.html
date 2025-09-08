@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q&A Blog</title>
+  <link rel="stylesheet" href="/frontend/styles/style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+        <img class="logoblog" src="images/logoblog.png" alt="Logo Q&A">   
+        <i data-lucide="bell"></i>
+      <div class="search-box">
+        <input type="text" placeholder="Rechercher...">
+        <button id="search-btn">🔍</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Bienvenue sur le blog Q&A</h1>
+      <p>Retrouvez ici toutes les réponses détaillées aux questions posées sur TikTok.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <h2>Catégories</h2>
+    <div class="category-grid">
+      <a href="technologie.html" class="category-card">Technologie</a>
+      <div class="category-card">Science</div>
+      <div class="category-card">Santé</div>
+      <div class="category-card">Arts</div>
+    </div>
+  </section>
+
+  <!-- DERNIERS ARTICLES -->
+  <section class="latest">
+    <h2>Dernières questions</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="img/theme-tech.jpg" alt="Tech">
+        <h3>Comment fonctionne l’IA de TikTok ?</h3>
+        <p>Découvrez les coulisses de l’algorithme...</p>
+        <a href="#">Lire plus</a>
+      </div>
+      <div class="card">
+        <img src="img/theme-science.jpg" alt="Science">
+        <h3>Pourquoi le ciel est-il bleu ?</h3>
+        <p>Une explication simple et scientifique.</p>
+        <a href="#">Lire plus</a>
+      </div>
+      <div class="card">
+        <img src="img/theme-health.jpg" alt="Santé">
+        <h3>Le café est-il bon pour la santé ?</h3>
+        <p>On démêle le vrai du faux.</p>
+        <a href="#">Lire plus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Q&A Blog – Tous droits réservés</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

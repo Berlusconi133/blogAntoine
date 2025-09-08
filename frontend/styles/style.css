@@ -1,0 +1,211 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9fb;
+  color: #333;
+  line-height: 1.6;
+}
+header {
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 12px 30px;
+  position: relative;     /* nécessaire pour position:absolute du search-box */
+  min-height: 70px;       /* espace pour le logo + la barre centrée */
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* logo à gauche */
+  gap: 20px;
+  position: relative;
+}
+
+/* Logo : hauteur fixe, largeur auto pour garder les proportions */
+.logoblog {
+  height: 50px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Barre de recherche centrée (indépendante des autres éléments grâce à absolute) */
+.search-box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 5; /* au-dessus du reste */
+  min-width: 260px;
+}
+
+/* Input + bouton (design amélioré) */
+.search-box input {
+  width: 380px;            /* largeur desktop */
+  max-width: 60vw;        /* reste responsive */
+  padding: 10px 15px;
+  border: 1px solid #eee;
+  border-radius: 25px;
+  font-size: 15px;
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.search-box input:focus {
+  border-color: #0077ff;
+  box-shadow: 0 0 8px rgba(0,119,255,0.18);
+}
+
+.search-box button {
+  background: #0077ff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.12s;
+}
+
+.search-box button:hover { background: #005bb5; transform: translateY(-2px); }
+
+/* ===== Responsive : sur petits écrans, on annule l'absolute (pour éviter chevauchement) ===== */
+@media (max-width: 780px) {
+  header { padding: 10px 16px; min-height: auto; }
+  .navbar { justify-content: space-between; }
+  .search-box {
+    position: static;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: none;
+    background: transparent;
+    padding: 6px 0;
+  }
+  .search-box input { width: 100%; border-radius: 22px; }
+  .search-box button { border-radius: 18px; }
+}
+/* HERO */
+.hero {
+  background: linear-gradient(to right, #0077ff, #00c6ff);
+  color: white;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+/* CATEGORIES */
+.categories {
+  padding: 40px 30px;
+}
+
+.categories h2 {
+  margin-bottom: 20px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.category-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+/* LATEST ARTICLES */
+.latest {
+  padding: 40px 30px;
+  background: #fff;
+}
+
+.latest h2 {
+  margin-bottom: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #f9f9fb;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 15px;
+  font-size: 18px;
+}
+
+.card p {
+  padding: 0 15px 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.card a {
+  display: block;
+  text-align: right;
+  padding: 10px 15px;
+  background: #0077ff;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 0 0 10px 10px;
+}
+
+.card a:hover {
+  background: #005bb5;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #f0f0f0;
+  margin-top: 30px;
+}

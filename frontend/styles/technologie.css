@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f9f9fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 12px 30px;
+    position: relative;
+    /* nécessaire pour position:absolute du search-box */
+    min-height: 70px;
+    /* espace pour le logo + la barre centrée */
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* logo à gauche */
+    gap: 20px;
+    position: relative;
+}
+
+/* Logo : hauteur fixe, largeur auto pour garder les proportions */
+.logoblog {
+    height: 50px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Barre de recherche centrée (indépendante des autres éléments grâce à absolute) */
+.search-box {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 5;
+    /* au-dessus du reste */
+    min-width: 260px;
+}
+
+/* Input + bouton (design amélioré) */
+.search-box input {
+    width: 380px;
+    /* largeur desktop */
+    max-width: 60vw;
+    /* reste responsive */
+    padding: 10px 15px;
+    border: 1px solid #eee;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #0077ff;
+    box-shadow: 0 0 8px rgba(0, 119, 255, 0.18);
+}
+
+.search-box button {
+    background: #0077ff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.12s;
+}
+
+.search-box button:hover {
+    background: #005bb5;
+    transform: translateY(-2px);
+}
+
+.firstContainer {
+  display: flex;
+  gap: 20px;          
+  padding: 20px;          
+}
+
+
+section.menu {
+  flex: 1;            
+  max-width: 250px;       
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+section.menu h3 {
+  font-size: 18px;
+  font-weight: 400;       
+  margin-bottom: 10px;
+  color: #222;
+}
+
+section.menu a {
+  display: block;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 600;       /* texte épais */
+  color: #333;
+  text-decoration: none;
+}
+
+section.menu a:hover {
+  color: #0077ff;         /* accent bleu */
+}
+
+/* ===== Responsive : sur petits écrans, on annule l'absolute (pour éviter chevauchement) ===== */
+@media (max-width: 780px) {
+    header {
+        padding: 10px 16px;
+        min-height: auto;
+    }
+
+    .navbar {
+        justify-content: space-between;
+    }
+
+    .search-box {
+        position: static;
+        left: auto;
+        transform: none;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: none;
+        background: transparent;
+        padding: 6px 0;
+    }
+
+    .search-box input {
+        width: 100%;
+        border-radius: 22px;
+    }
+
+    .search-box button {
+        border-radius: 18px;
+    }
+}
+.questions {
+    flex: 1;                         
+    max-width: 80%;                   
+    height: 340px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #444;
+}
+ .illustration {
+    width: 120px;
+    height: auto;
+    margin-left: 3px;
+ }
